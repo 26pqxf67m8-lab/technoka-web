@@ -3,19 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>TechnOKA · Workshop</title>
+  <title>TechnOKA · Ecosistema</title>
   <link rel="stylesheet" href="./styles.css" />
+  <style>
+    /* Botón de silencio */
+    .boton-silencio {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      z-index: 10;
+      background: rgba(20, 20, 20, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(242, 239, 230, 0.15);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: rgba(242, 239, 230, 0.7);
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    .boton-silencio:hover {
+      border-color: rgba(242, 239, 230, 0.4);
+      color: rgba(242, 239, 230, 0.95);
+    }
+    /* Línea-alma de la flecha */
+    .linea-alma {
+      color: rgba(192, 176, 144, 0.25);
+      letter-spacing: 0.3em;
+      overflow: hidden;
+      white-space: nowrap;
+    }    /* Línea-alma de la flecha */
+    .linea-alma {
+      color: rgba(192, 176, 144, 0.55);
+      letter-spacing: 0.3em;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+  </style>
 </head>
 <body>
   <main class="frame">
 
+    <!-- Botón de silencio -->
+    <div class="boton-silencio" id="botonSilencio" title="Silenciar / Activar sonido">🔊</div>
+
     <!-- Video de fondo -->
     <div class="video-container">
-      <video autoplay muted loop playsinline>
-        <source src="media/oroboro lanterna.mp4" type="video/mp4" />
+      <video id="mi-video" autoplay muted loop playsinline>
+        <source src="" type="video/mp4" />
       </video>
-      <div class="overlay"></div>
     </div>
+
+    <!-- Audio ambiental -->
+    <audio id="mi-audio" autoplay loop>
+      <source src="" type="audio/mpeg" />
+    </audio>
 
     <!-- Título fijo -->
     <h1 class="title">TechnOKA</h1>
@@ -24,47 +72,48 @@
     <div class="text-strip" id="textStrip">
       <div class="text-track" id="textTrack">
 
-                <!-- Bloque 1 -->
+        <!-- Bloque 1 -->
         <div class="text-block">
-          <p class="block-title">Workshop</p>
+          <p class="block-title">La Jaula que Libera</p>
           <p class="block-body">
-            Exploración de luz, código y materia.<br>
-            Un espacio donde lo digital encuentra su forma.<br>
-            Cada proyecto es un laboratorio abierto.<br>
-            La técnica al servicio de la poética visual.
-          </p>
+Habilitar al público a intervenir con tecnología<br>
+y software en una instalación inmersiva.<br>
+<span class="linea-alma">a7k9m2xw4p1q8v3n6r5s0t2u9</span><br>
+Sonido, video e iluminación traducen<br>
+los datos sociales en obra colectiva.
+</p>
         </div>
 
         <!-- Bloque 2 -->
         <div class="text-block">
-          <p class="block-title">Arquitectura digital</p>
+          <p class="block-title">Máquina de Guerra</p>
           <p class="block-body">
-            Estructuras efímeras que respiran en la pantalla.<br>
-            Diseño que une técnica y sensibilidad.<br>
-            Capas de luz que construyen profundidad.<br>
-            El código como herramienta de composición.
-          </p>
+Ofrecer un espacio experimental e interactivo<br>
+que provoque el contacto con la capacidad<br>
+creativa de forma espontánea y colectiva.<br>
+Itinerar donde la estructura no es prisión.
+</p>
         </div>
 
         <!-- Bloque 3 -->
         <div class="text-block">
-          <p class="block-title">Luz en movimiento</p>
+          <p class="block-title">Llave Dédalo</p>
           <p class="block-body">
-            Cada fotograma es un latido.<br>
-            La luz no ilumina: palpita, se desplaza.<br>
-            Transforma el vacío en presencia.<br>
-            El movimiento como lenguaje primordial.
+            Interfaz digital que permite al público<br>
+            manipular colectivamente una geometría 3D.<br>
+            Cada gesto es una interferencia.<br>
+            Cada interferencia, una variación.
           </p>
         </div>
 
         <!-- Bloque 4 -->
         <div class="text-block">
-          <p class="block-title">Proceso</p>
+          <p class="block-title">Arquitecto del Modelo</p>
           <p class="block-body">
-            Del papel Canson a la pantalla.<br>
-            Captura, edición, código.<br>
-            Cada paso deja una huella.<br>
-            El error es parte del método.
+            Creador e intérprete en performance,<br>
+            escritura, visualidad, sonido y tecnología.<br>
+            Montevideo · São Paulo.<br>
+            Itinerante, interdisciplinario, independiente.
           </p>
         </div>
 
@@ -72,9 +121,107 @@
         <div class="text-block">
           <p class="block-title">TechnOKA</p>
           <p class="block-body">
-            Un manifiesto visual en evolución.<br>
-            Tecnología y oká: el taller donde habita la luz.<br>
-            No hay versión final, solo iteraciones.<br>
-            Esto respira. Esto vive.
-          </p>
+Actúa como un espejo simbólico.<br>
+A partir de los mismos datos nativos en cada nodo<br>
+produce un muestreo que se manifiesta<br>
+de forma artística y colectiva.<br>
+Intercambia impresiones transformadas en obra,<br>
+revelando la capacidad subjetiva de transformación.
+</p>
         </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    (function() {
+      /* ==========================================
+         ROTACIÓN DE VIDEOS
+         ========================================== */
+      const videoElement = document.getElementById('mi-video');
+      const sourceVideo = videoElement.querySelector('source');
+      const videos = [
+        'media/lanternaweb.mp4',
+        'media/metroweb.mp4',
+        'media/QUIXweb1.mp4'
+      ];
+      const videoActual = videos[Math.floor(Math.random() * videos.length)];
+      sourceVideo.setAttribute('src', videoActual);
+      videoElement.load();
+
+      /* ==========================================
+         ROTACIÓN DE AUDIOS
+         ========================================== */
+      const audioElement = document.getElementById('mi-audio');
+      audioElement.volume = 0.3; // 30% del volumen original. Ajústalo a tu gusto (0.1 a 1.0)const sourceAudio = audioElement.querySelector('source');
+      const audios = [
+        'media/gelonamontanhaweb.mp3',
+        'media/gelonamontanhaweb01.mp3',
+        'media/gelonamontanhaweb02.mp3',
+        'media/nordestweb.mp3',
+        'media/theta.mp3'
+      ];
+      const audioActual = audios[Math.floor(Math.random() * audios.length)];
+      sourceAudio.setAttribute('src', audioActual);
+      audioElement.load();
+
+      /* ==========================================
+         BOTÓN DE SILENCIO
+         ========================================== */
+      const botonSilencio = document.getElementById('botonSilencio');
+      let silenciado = false;
+      botonSilencio.addEventListener('click', () => {
+        silenciado = !silenciado;
+        audioElement.muted = silenciado;
+        botonSilencio.textContent = silenciado ? '🔇' : '🔊';
+      });
+
+      /* ==========================================
+         PUNTAS DE FLECHA CON LÍNEA-ALMA
+         ========================================== */
+      const bloques = document.querySelectorAll('.block-body');
+      bloques.forEach(bloque => {
+        bloque.classList.add('flecha');
+                const lineas = bloque.innerHTML.split('<br>').map(l => l.trim()).filter(l => l.length > 0);
+        const lineasOriginalmentePares = (lineas.length % 2 === 0);
+        
+        // Si es par, insertamos la línea-alma en el centro
+        
+        if (lineas.length % 2 === 0) {
+          const centro = lineas.length / 2;
+          // Generamos una secuencia aleatoria de caracteres sin espacios
+          const caracteres = 'abcdefghijklmnopqrstuvwxyz0123456789!@#$%&*+=?';
+          let alma = '';
+          const longitudAlma = 40 + Math.floor(Math.random() * 60); // entre 40 y 100 caracteres
+          for (let i = 0; i < longitudAlma; i++) {
+            alma += caracteres[Math.floor(Math.random() * caracteres.length)];
+          }
+          lineas.splice(centro, 0, alma);
+        }
+        
+        let nuevoHTML = '';
+        const paso = 12;
+        const totalLineas = lineas.length;
+        const centro = Math.floor(totalLineas / 2);
+                const esAlma = (lineasOriginalmentePares); // Sabemos que insertamos alma si originalmente era par
+        
+        lineas.forEach((linea, i) => {
+          const dist = Math.abs(i - centro);
+          const pad = dist * paso;
+          // Detectamos si esta línea es la que insertamos como alma
+          const esLineaAlma = esAlma && (i === centro);
+          if (esLineaAlma) {
+            nuevoHTML += `<span class="linea linea-alma" style="display:block;padding-left:${pad}px;">${linea}</span>`;
+          } else {
+            nuevoHTML += `<span class="linea" style="display:block;padding-left:${pad}px;">${linea}</span>`;
+          }
+        });
+        
+        bloque.innerHTML = nuevoHTML;
+      });
+    })();
+  </script>
+</body>
+</html>
